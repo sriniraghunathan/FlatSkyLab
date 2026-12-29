@@ -7,11 +7,10 @@ FlatSkyLab provides tools for estimating the power spectrum of flatsky maps and 
 
 ---
 ## Installation
-* Now available via PyPI:
-  * `pip install FlatSkyLab`
-* #### `pip install .`
-* To clean and reinstall:
-  * `pip uninstall FlatSkyLab` and then `pip install .`
+* #### Use PyPI: `pip install FlatSkyLab`
+* #### Or clone the repo and do `pip install .`
+  * To clean and reinstall:
+    * `pip uninstall FlatSkyLab` and then `pip install .`
 
 ---
 ## Requirements
