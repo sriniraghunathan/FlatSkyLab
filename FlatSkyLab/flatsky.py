@@ -183,7 +183,7 @@ def apod_mask(x_grid, y_grid, mask_radius, perform_apod = True, mask_shape = 'ci
     if mask_shape == 'circle':
         radius = np.sqrt( (x_grid**2. + y_grid**2.) )
         inds_to_mask = np.where((radius<=mask_radius))
-    elif mask_shape == 'sqaure':
+    elif mask_shape == 'square':
         inds_to_mask = np.where( (abs(x_grid)<mask_radius) & (abs(y_grid)<mask_radius))
 
     mask[inds_to_mask[0], inds_to_mask[1]] = 0.
@@ -362,7 +362,7 @@ def make_gaussian_realisations(el, cl_dict, sim_shape, pixel_res_radians_or_inv_
     gauss_reals_fft_arr = []
     for iii in range(total_sims):
         if sim_dim == 2:
-            curr_gauss_reals = np.random.standard_normal([nx,ny])
+            curr_gauss_reals = np.random.standard_normal([ny,nx])
         else:
             curr_gauss_reals = np.random.standard_normal(nx)
         curr_gauss_reals_fft = fftvar( curr_gauss_reals )
@@ -487,11 +487,11 @@ def get_fourier_filters(map_shape, pixel_res_radians, l1_cutoff, l2_cutoff = Non
     lx, ly = get_lxly(map_shape, pixel_res_radians)
     ell = np.sqrt(lx**2. + ly**2.)
     fft_filter = np.ones(ell.shape)
-    if filter_type == 0:
+    if filter_type == 'lpf':
         fft_filter[ell>lmin_lmax] = 0.
-    elif filter_type == 1:
+    elif filter_type == 'hpf'
         fft_filter[ell<lmin_lmax] = 0.
-    elif filter_type == 2:
+    elif filter_type == 'bpf':
         lmin, lmax = lmin_lmax
         fft_filter[ell<lmin] = 0.
         fft_filter[ell>lmax] = 0
@@ -531,7 +531,7 @@ def get_wiener_filter(map_shape, pixel_res_radians, cl_signal, cl_noise, el = No
 
     if return_2D: #get 2D spectra
         cl_signal2d = cl_to_cl2d(el, cl_signal, map_shape, pixel_res_radians)
-        cl_noise2d = cl_to_cl2d(el, cl_signal, map_shape, pixel_res_radians)
+        cl_noise2d = cl_to_cl2d(el, cl_noise, map_shape, pixel_res_radians) 
         wiener_filter = cl_signal2d / (cl_signal2d + cl_noise2d)
     else:
         wiener_filter = cl_signal / (cl_signal + cl_noise)
