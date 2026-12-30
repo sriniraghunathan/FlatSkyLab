@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "FlatSkyLab"
-version = "0.1.0"
+version = "0.1.1"
 description = "Flat-sky CMB simulations, correlated map/TOD realisations, and power spectrum estimation"
 readme = "README.md"
 license = "MIT"
