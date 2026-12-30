@@ -489,7 +489,7 @@ def get_fourier_filters(map_shape, pixel_res_radians, l1_cutoff, l2_cutoff = Non
     fft_filter = np.ones(ell.shape)
     if filter_type == 'lpf':
         fft_filter[ell>lmin_lmax] = 0.
-    elif filter_type == 'hpf'
+    elif filter_type == 'hpf':
         fft_filter[ell<lmin_lmax] = 0.
     elif filter_type == 'bpf':
         lmin, lmax = lmin_lmax
